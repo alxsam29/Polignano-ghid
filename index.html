@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polignano a Mare — Ghid Turistic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #042C53;
+    --blue-mid: #0C447C;
+    --blue: #185FA5;
+    --blue-light: #B5D4F4;
+    --blue-pale: #E6F1FB;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --coral: #993C1D;
+    --coral-light: #FAECE7;
+    --amber: #854F0B;
+    --amber-light: #FAEEDA;
+    --purple: #3C3489;
+    --purple-light: #EEEDFE;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --text-faint: #9a9a9a;
+    --surface: #ffffff;
+    --surface-alt: #f7f6f3;
+    --border: rgba(0,0,0,0.08);
+    --border-mid: rgba(0,0,0,0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f2ed;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: var(--blue-deep);
+    overflow: hidden;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(24,95,165,0.55) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(15,110,86,0.2) 0%, transparent 60%);
+  }
+  .hero-wave {
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 60px;
+    fill: #f4f2ed;
+  }
+  .hero-eyebrow {
+    position: relative;
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 1.2rem;
+    opacity: 0.85;
+  }
+  .hero h1 {
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -1px;
+    margin-bottom: 0.3rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--blue-light);
+  }
+  .hero-sub {
+    position: relative;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--blue-light);
+    max-width: 480px;
+    margin: 0.8rem auto 2.5rem;
+    line-height: 1.7;
+    opacity: 0.9;
+  }
+  .hero-badges {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .badge {
+    background: rgba(255,255,255,0.1);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 300;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── NAV ── */
+  .nav-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+  }
+  .nav {
+    display: flex;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav button {
+    flex: 1;
+    min-width: 120px;
+    padding: 14px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+  }
+  .nav button.active {
+    border-bottom-color: var(--blue);
+    color: var(--blue);
+    font-weight: 500;
+  }
+  .nav button:hover:not(.active) {
+    background: var(--surface-alt);
+    color: var(--text);
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header { margin-bottom: 2rem; }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+  .section-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ── ITINERARY ── */
+  .timeline {
+    position: relative;
+    padding-left: 90px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 67px;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--blue) 0%, var(--blue-light) 100%);
+    opacity: 0.3;
+  }
+  .t-item {
+    position: relative;
+    margin-bottom: 1.2rem;
+  }
+  .t-time {
+    position: absolute;
+    left: -90px;
+    top: 14px;
+    width: 72px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue);
+    letter-spacing: 0.5px;
+  }
+  .t-dot {
+    position: absolute;
+    left: -25px;
+    top: 16px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid #f4f2ed;
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+  .t-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .t-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transform: translateX(2px);
+  }
+  .t-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin: 6px 0 4px;
+  }
+  .t-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── TAGS ── */
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .tag-storia  { background: var(--purple-light); color: var(--purple); }
+  .tag-natura  { background: var(--teal-light);   color: var(--teal); }
+  .tag-panorama{ background: var(--blue-pale);    color: var(--blue-mid); }
+  .tag-grotta  { background: var(--coral-light);  color: var(--coral); }
+  .tag-cultura { background: var(--amber-light);  color: var(--amber); }
+  .tag-start   { background: #f0f0f0; color: #555; }
+
+  /* ── STATS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .stat {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1rem;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-faint);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ── CARDS GRID ── */
+  .grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .grid3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 8px 0 5px;
+    color: var(--text);
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .card-icon {
+    font-size: 22px;
+    color: var(--blue);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  /* ── INFO ROWS ── */
+  .info-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .info-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row svg { flex-shrink: 0; color: var(--blue); margin-top: 2px; }
+  .info-row strong { font-weight: 500; color: var(--text); }
+  .info-row span { color: var(--text-muted); }
+
+  /* ── TIP BOX ── */
+  .tip {
+    background: var(--blue-pale);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 10px 10px 0;
+    padding: 0.9rem 1.1rem;
+    margin-top: 1.5rem;
+    font-size: 13px;
+    color: var(--blue-mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .tip strong { font-weight: 500; color: var(--blue-deep); }
+
+  /* ── RATING STARS ── */
+  .rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--amber);
+    font-weight: 500;
+    margin-top: 6px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--text-faint);
+    border-top: 0.5px solid var(--border);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section.active .animate {
+    animation: fadeUp 0.4s ease both;
+  }
+  .section.active .animate:nth-child(1) { animation-delay: 0.05s; }
+  .section.active .animate:nth-child(2) { animation-delay: 0.10s; }
+  .section.active .animate:nth-child(3) { animation-delay: 0.15s; }
+  .section.active .animate:nth-child(4) { animation-delay: 0.20s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .timeline { padding-left: 70px; }
+    .t-time { left: -70px; width: 54px; }
+    .hero h1 { font-size: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z"/>
+  </svg>
+  <p class="hero-eyebrow">Puglia · Italia · Marea Adriatică</p>
+  <h1>Polignano <em>a Mare</em></h1>
+  <p class="hero-sub">Orașul alb agățat de stânci deasupra Adriaticii — grotte, faleze și apă de un albastru irealist</p>
+  <div class="hero-badges">
+    <span class="badge">📍 Bari, Puglia</span>
+    <span class="badge">🚶 Explorare pe jos</span>
+    <span class="badge">☀️ Ideal mai–septembrie</span>
+    <span class="badge">🌊 Marea Adriatică</span>
+  </div>
+</header>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav" role="tablist">
+    <button class="active" onclick="show('itinerariu', this)" role="tab">🗺 Itinerariu</button>
+    <button onclick="show('obiective', this)" role="tab">🔭 Obiective</button>
+    <button onclick="show('informatii', this)" role="tab">ℹ️ Informații</button>
+    <button onclick="show('sfaturi', this)" role="tab">💡 Sfaturi</button>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<main class="container">
+
+  <!-- ITINERARIU -->
+  <div id="itinerariu" class="section active">
+    <div class="section-header animate">
+      <h2>Itinerariu o zi</h2>
+      <p>Pornind de la Polignano Heritage, Via Corridoni — totul pe jos</p>
+    </div>
+    <div class="timeline animate">
+      <div class="t-item">
+        <div class="t-time">09:00</div>
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="tag tag-start">Start</span>
+          <h3>Polignano Heritage — Via Corridoni</h3>
+          <p>Punctul de plecare — câteva minute de centrul orașului. Cazare recent renovată, ideală ca bază.</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">09:15</div>
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="tag tag-storia">Istorie</span>
+          <h3>Arcul Marchesale</h3>
+          <p>Poarta medievală de intrare în centrul vechi — oprire obligatorie pentru o fotografie memorabilă.</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">09:30</div>
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="tag tag-cultura">Cultură</span>
+          <h3>Piazza V. Emanuele & Palazzo dell'Orologio</h3>
+          <p>Inima orașului — piața centrală cu cafenele, botique-uri și priveliști la fiecare colț.</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">10:00</div>
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="tag tag-panorama">Panoramă</span>
+          <h3>Belvedere Grotta Palazzese</h3>
+          <p>Unul din cele mai fotografiate puncte din Puglia — vedere spectaculoasă asupra grotei și mării. Rating 4.8★</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">10:30</div>
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="tag tag-cultura">Cultură</span>
+          <h3>Statua Domenico Modugno</h3>
+          <p>Statuia bronz a celebrului cântăreț al orașului, autorul piesei "Volare" — pe fundalul mării, perfectă pentru poze la apus.</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">11:00</div>
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="tag tag-natura">Natură</span>
+          <h3>Lama Monachile (Cala Porto)</h3>
+          <p>Plaja iconică a orașului — stânci dramatice, apă cristalină și peisaj de vis. Poartă încălțăminte bună pentru stânci. Rating 4.7★ (21k recenzii)</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">12:15</div>
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="tag tag-grotta">Grotă</span>
+          <h3>Peștera Călugărițelor (Cave of the Nuns)</h3>
+          <p>Belvedere natural de pe faleze — apa ia culori ireale când bate soarele. Rating 4.6★</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">13:00</div>
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="tag tag-panorama">Panoramă</span>
+          <h3>Lungomare di Polignano</h3>
+          <p>Plimbare pe promenada cu vederi la faleze — ideal și pentru un prânz cu fructe de mare proaspete. Rating 4.8★</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">15:00</div>
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="tag tag-grotta">Grotă</span>
+          <h3>Grotta delle Rondinelle</h3>
+          <p>Grotă spectaculoasă cu două deschideri spre mare — ideală pentru înot și snorkeling. Bilete se cumpără la fața locului. Rating 4.5★</p>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-time">17:00</div>
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <span class="tag tag-natura">Natură</span>
+          <h3>Scoglio dell'Eremita</h3>
+          <p>Stânca Eremitului — loc sălbatic și romantic, perfect pentru apusul de soare deasupra Adriaticii. Rating 4.7★</p>
+        </div>
+      </div>
+    </div>
+    <div class="tip animate">
+      <strong>Durată totală:</strong> aproximativ 8 ore. Toate obiectivele sunt accesibile pe jos din centrul orașului. Poartă încălțăminte confortabilă!
+    </div>
+    <div style="text-align:center;margin-top:1.5rem" class="animate">
+      <a href="https://www.google.com/maps/dir/?api=1&origin=Polignano+Heritage+%28Start%29&origin_place_id=ChIJ_cgAOnjLRxMRcHfnc4PJRo0&destination=Scoglio+dell%27Eremita&destination_place_id=ChIJr3S7k5vLRxMRYFvmZ-ch_1k&waypoints=Arcul+Marchesale%7CPiazza+Vittorio+Emanuele+II+%26+Palazzo+dell%27Orologio%7CBelvedere+Grotta+Palazzese%7CLungomare+%26+Statua+Domenico+Modugno%7CLama+Monachile+%28Cala+Porto%29%7CPe%C8%99tera+C%C4%83lug%C4%83ri%C8%9Belor+%28Cave+of+the+Nuns%29%7CLungomare+di+Polignano%7CGrotta+delle+Rondinelle&travelmode=walking"
+         target="_blank" rel="noopener"
+         style="display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:12px 24px;border-radius:10px;text-decoration:none;transition:background 0.2s"
+         onmouseover="this.style.background='var(--blue-mid)'"
+         onmouseout="this.style.background='var(--blue)'">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Deschide itinerariul în Google Maps
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- OBIECTIVE -->
+  <div id="obiective" class="section">
+    <div class="section-header animate">
+      <h2>Obiective turistice</h2>
+      <p>10 locuri de neratat în Polignano a Mare</p>
+    </div>
+    <div class="stats-row animate">
+      <div class="stat"><div class="stat-val">10</div><div class="stat-lbl">Obiective</div></div>
+      <div class="stat"><div class="stat-val">~8h</div><div class="stat-lbl">Durată tur</div></div>
+      <div class="stat"><div class="stat-val">100%</div><div class="stat-lbl">Pe jos</div></div>
+      <div class="stat"><div class="stat-val">4.7★</div><div class="stat-lbl">Rating mediu</div></div>
+    </div>
+    <div class="grid2 animate">
+      <div class="card">
+        <span class="tag tag-storia">Istorie</span>
+        <h3>Arcul Marchesale</h3>
+        <p>Poarta medievală de intrare în centrul istoric, punct de referință al orașului și simbol al identității sale.</p>
+        <div class="rating">⭐ 4.6 <span style="color:#aaa;font-weight:300">(203 recenzii)</span></div>
+      </div>
+      <div class="card">
+        <span class="tag tag-cultura">Cultură</span>
+        <h3>Palazzo dell'Orologio</h3>
+        <p>Inima orașului, cu piața centrală înconjurată de cafenele, boutique-uri și priveliști la fiecare colț.</p>
+        <div class="rating">⭐ 4.6 <span style="color:#aaa;font-weight:300">(150 recenzii)</span></div>
+      </div>
+      <div class="card">
+        <span class="tag tag-panorama">Panoramă</span>
+        <h3>Belvedere Grotta Palazzese</h3>
+        <p>Cel mai fotografiat punct panoramic — vedere spectaculoasă dinspre faleze. Impresionant la orice oră.</p>
+        <div class="rating">⭐ 4.8 <span style="color:#aaa;font-weight:300">(301 recenzii)</span></div>
+      </div>
+      <div class="card">
+        <span class="tag tag-cultura">Cultură</span>
+        <h3>Statua Domenico Modugno</h3>
+        <p>Monument bronz dedicat legendarul cântăreț, autorul imnului "Volare". Cel mai fotografiat simbol al orașului.</p>
+        <div class="rating">⭐ 4.5 <span style="color:#aaa;font-weight:300">(11.337 recenzii)</span></div>
+      </div>
+      <div class="card">
+        <span class="tag tag-natura">Natură</span>
+        <h3>Lama Monachile</h3>
+        <p>Plaja iconică a orașului — stânci dramatice, apă cristalină și peisaj de vis. Una din cele mai fotografiate plaje din Italia.</p>
+        <div class="rating">⭐ 4.7 <span style="color:#aaa;font-weight:300">(21.176 recenzii)</span></div>
+      </div>
+      <div class="card">
+        <span class="tag tag-grotta">Grotă</span>
+        <h3>Cave of the Nuns</h3>
+        <p>Belvedere natural de pe faleze cu priveliști uluitoare asupra mării. Apa ia culori ireale în zilele cu soare.</p>
+        <div class="rating">⭐ 4.6 <span style="color:#aaa;font-weight:300">(331 recenzii)</span></div>
+      </div>
+      <div class="card">
+        <span class="tag tag-panorama">Panoramă</span>
+        <h3>Lungomare di Polignano</h3>
+        <p>Promenada de pe malul mării, cu restaurante, vederi la faleze și o atmosferă aparte în fiecare sezon.</p>
+        <div class="rating">⭐ 4.8 <span style="color:#aaa;font-weight:300">(680 recenzii)</span></div>
+      </div>
+      <div class="card">
+        <span class="tag tag-grotta">Grotă</span>
+        <h3>Grotta delle Rondinelle</h3>
+        <p>Grotă spectaculoasă cu două deschideri spre mare — ideală pentru înot și snorkeling în apă turcoaz.</p>
+        <div class="rating">⭐ 4.5 <span style="color:#aaa;font-weight:300">(445 recenzii)</span></div>
+      </div>
+      <div class="card">
+        <span class="tag tag-natura">Natură</span>
+        <h3>Flat Cave</h3>
+        <p>Plajă stâncoasă izolată cu apă de un albastru rar — una din cele mai frumoase și mai secrete din regiune.</p>
+        <div class="rating">⭐ 4.8 <span style="color:#aaa;font-weight:300">(462 recenzii)</span></div>
+      </div>
+      <div class="card">
+        <span class="tag tag-natura">Natură</span>
+        <h3>Scoglio dell'Eremita</h3>
+        <p>Stânca Eremitului — loc sălbatic și liniștit, perfect pentru apusuri de neuitat deasupra Adriaticii.</p>
+        <div class="rating">⭐ 4.7 <span style="color:#aaa;font-weight:300">(138 recenzii)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFORMATII -->
+  <div id="informatii" class="section">
+    <div class="section-header animate">
+      <h2>Informații practice</h2>
+      <p>Tot ce trebuie să știi înainte să ajungi</p>
+    </div>
+    <div class="grid2 animate">
+      <div class="info-card">
+        <h3>Cum ajungi</h3>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 6l9-3 9 3M3 18l9 3 9-3"/></svg>
+          <div><strong>Tren</strong><br><span>Conexiuni directe din Bari (30 min). Gara este la câteva minute de centrul vechi.</span></div>
+        </div>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="11" width="22" height="10" rx="2"/><path d="M5 11V7a7 7 0 0114 0v4"/></svg>
+          <div><strong>Mașină</strong><br><span>Autostrada A14, ieșire Bari Sud. Parcare gratuită la marginea orașului în afara sezonului.</span></div>
+        </div>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.62a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91"/></svg>
+          <div><strong>Avion</strong><br><span>Aeroportul Bari Karol Wojtyła (BRI), la aproximativ 45 de minute distanță.</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <h3>Cel mai bun moment</h3>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <div><strong>Mai–Iunie</strong><br><span>Vremea blândă, mai puțini turiști, prețuri mai mici. Ideal pentru explorare.</span></div>
+        </div>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          <div><strong>Iulie–August</strong><br><span>Sezon de vârf, mare caldă, dar aglomerat și cu prețuri ridicate.</span></div>
+        </div>
+        <div class="info-row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zM2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          <div><strong>Septembrie–Octombrie</strong><br><span>Ideal: mare caldă, lumini de toamnă, liniște și prețuri rezonabile.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-card animate">
+      <h3>Cazare recomandată</h3>
+      <div class="info-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <div>
+          <strong>Polignano Heritage — Via Corridoni</strong><br>
+          <span>Locație perfectă — renovate recent, aproape de centru și gară. Proprietari foarte ospitalieri. Rating: ⭐ 5.0</span>
+        </div>
+      </div>
+      <div class="info-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        <div>
+          <strong>Grotta Palazzese Hotel</strong><br>
+          <span>Hotel iconic chiar pe faleze, cu restaurantul în grotă. Experiență unică, prețuri premium. Rating: ⭐ 4.0</span>
+        </div>
+      </div>
+    </div>
+    <div class="tip animate">
+      <strong>Notă:</strong> Polignano a Mare se poate vizita și ca excursie de o zi din Bari. Trenul circulă regulat și biletul este accesibil.
+    </div>
+  </div>
+
+  <!-- SFATURI -->
+  <div id="sfaturi" class="section">
+    <div class="section-header animate">
+      <h2>Sfaturi utile</h2>
+      <p>Sfaturi de la călători care au explorat orașul</p>
+    </div>
+    <div class="grid3 animate">
+      <div class="card">
+        <span class="card-icon">👟</span>
+        <h3>Încălțăminte</h3>
+        <p>Poartă pantofi cu talpă bună pentru stânci. Papuci de apă sunt esențiali pentru grotte și plajele stâncoase.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⏰</span>
+        <h3>Pornește devreme</h3>
+        <p>Lama Monachile și grotele se umplu rapid vara. Ajungi înainte de ora 10 pentru liniște și fotografii fără aglomerație.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💧</span>
+        <h3>Hidratare</h3>
+        <p>Soarele de Puglia e puternic. Ia apă cu tine — mai ales dacă explorezi falezele și grotele în amiază.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📷</span>
+        <h3>Fotografie</h3>
+        <p>Statuia Modugno se fotografiază mai bine seara. Lama Monachile arată spectaculos la ora de aur — înainte de apus.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎟</span>
+        <h3>Bilete Rondinelle</h3>
+        <p>Grotta delle Rondinelle necesită bilet — se cumpără la fața locului. Poți aștepta puțin pentru un slot disponibil.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🍝</span>
+        <h3>Gastronomie</h3>
+        <p>Nu pleca fără orecchiette cu cime di rapa, focaccia barese și fructe de mare proaspete în centrul vechi.</p>
+      </div>
+    </div>
+    <div class="tip animate">
+      <strong>Sfat final:</strong> Polignano se explorează cel mai bine fără grabă. Rezervă cel puțin o zi întreagă și lasă-te surprins de fiecare colț al orașului. La apus, mergi pe Lungomare — nu vei regreta.
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Ghid turistic Polignano a Mare &nbsp;·&nbsp; Toate drepturile rezervate &nbsp;·&nbsp; Date: Google Maps &amp; recenzii călători</p>
+</footer>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
